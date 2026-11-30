@@ -1,150 +1,692 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vanto Automobili: built to be felt</title>
-<meta name="description" content="Vanto builds hand-finished sports cars for people who drive them.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APTEKA.UZ — Onlayn Dorixona va Dori Qidiruv Tizimi</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Asosiy CSS -->
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
-<header class="site-header" id="top-bar">
-  <a class="logo" href="#top" aria-label="Vanto Automobili, home">
-    <span class="logo-mark" aria-hidden="true"></span>
-    <span class="logo-text">Vanto</span>
-  </a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
-  <nav id="main-nav" class="main-nav" aria-label="Main">
-    <a href="#models">Models</a>
-    <a href="#heritage">Racing heritage</a>
-    <a href="#news">News</a>
-    <a href="#contact" class="nav-cta">Book a test drive</a>
-  </nav>
-</header>
-
-<main id="top">
-
-  <!-- 1. Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-word" aria-hidden="true" data-speed="0.25">VANTO</div>
-    <div class="hero-stripes" aria-hidden="true" data-speed="0.4"></div>
-    <div class="hero-car" data-speed="0.18"><img src="./images/car-red.svg" alt="Red Vanto sports car" width="600" height="200"></div>
-    <div class="hero-inner" data-speed="-0.12">
-      <h1 id="hero-title" class="split">Built to be felt.</h1>
-      <p class="hero-sub">Hand-finished sports cars for people who actually drive them. Fewer than 900 built each year.</p>
-      <a class="btn btn-red" href="#models">Explore</a>
-    </div>
-  </section>
-
-  <!-- 2. Models -->
-  <section class="models light" id="models" aria-labelledby="models-title">
-    <div class="section-head reveal">
-      <h2 id="models-title">Four cars.<br>One attitude.</h2>
-      <div class="arrows">
-        <button class="arrow" data-dir="-1" aria-label="Previous model">&#8592;</button>
-        <button class="arrow" data-dir="1" aria-label="Next model">&#8594;</button>
+  <!-- 1. YUQORI ALOQA VA MA'LUMOT PANELI -->
+  <div class="top-header py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <span><i class="bi bi-geo-alt-fill text-success me-1"></i> Toshkent sh. va O‘zbekiston bo‘ylab yetkazib berish</span>
+        <span class="d-none d-md-inline"><i class="bi bi-clock-fill text-success me-1"></i> Ish tartibi: 24/7 (Kecha-kunduz)</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:+998712000707" class="top-phone">
+          <i class="bi bi-telephone-fill text-success me-1"></i> +998 (71) 200-07-07
+        </a>
+        <div class="lang-box">
+          <button type="button" class="lang-btn active">UZ</button>
+          <button type="button" class="lang-btn">RU</button>
+        </div>
       </div>
     </div>
-    <div class="track" tabindex="0" aria-label="Vanto models, scroll horizontally">
-      <article class="card">
-        <div class="card-art" aria-hidden="true"><img src="images/car-red.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <h3>Aria GT</h3>
-        <p>A grand tourer that crosses a continent before lunch.</p>
-        <dl><div><dt>Power</dt><dd>620 hp</dd></div><div><dt>0 to 100 km/h</dt><dd>3.2 s</dd></div></dl>
-        <a class="btn btn-dark" href="#contact">Discover</a>
-      </article>
-      <article class="card">
-        <div class="card-art alt" aria-hidden="true"><img src="./images/car-red.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <h3>Stradale R</h3>
-        <p>Road-legal, track-tuned. Active aero and a 9,000 rpm limit.</p>
-        <dl><div><dt>Power</dt><dd>780 hp</dd></div><div><dt>0 to 100 km/h</dt><dd>2.7 s</dd></div></dl>
-        <a class="btn btn-dark" href="#contact">Discover</a>
-      </article>
-      <article class="card">
-        <div class="card-art" aria-hidden="true"><img src="./images/car-white.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <h3>Spider S</h3>
-        <p>Open roof, open throttle. The loudest way to spend a Sunday.</p>
-        <dl><div><dt>Power</dt><dd>700 hp</dd></div><div><dt>0 to 100 km/h</dt><dd>3.0 s</dd></div></dl>
-        <a class="btn btn-dark" href="#contact">Discover</a>
-      </article>
-      <article class="card">
-        <div class="card-art alt" aria-hidden="true"><img src="./images/car-red.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <h3>Lampo EV</h3>
-        <p>Our first electric car. Silent until you ask for everything.</p>
-        <dl><div><dt>Power</dt><dd>1,020 hp</dd></div><div><dt>0 to 100 km/h</dt><dd>2.1 s</dd></div></dl>
-        <a class="btn btn-dark" href="#contact">Discover</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- 3. Racing heritage -->
-  <section class="heritage dark" id="heritage" aria-labelledby="heritage-title">
-    <div class="heritage-grid">
-      <div class="reveal">
-        <h2 id="heritage-title">Seventy-four years of racing.</h2>
-        <p>We started in a barn outside Modena with one engine and a stopwatch. We still test every idea on a circuit before it reaches a customer.</p>
-      </div>
-      <ul class="stats">
-        <li class="reveal"><span class="num" data-target="74">74</span><span class="label">seasons raced</span></li>
-        <li class="reveal"><span class="num" data-target="212">212</span><span class="label">race wins</span></li>
-        <li class="reveal"><span class="num" data-target="16">16</span><span class="label">world titles</span></li>
-        <li class="reveal"><span class="num" data-target="9000" data-format="comma">9,000</span><span class="label">rpm, redline of the Stradale R</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4. News -->
-  <section class="news light" id="news" aria-labelledby="news-title">
-    <h2 id="news-title" class="reveal">Latest from Vanto</h2>
-    <div class="news-grid">
-      <article class="news-card reveal">
-        <div class="news-art a" aria-hidden="true"><img src="./images/car-white.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <time datetime="2026-11-12">12 November 2026</time>
-        <h3>Lampo EV completes its 24-hour endurance run</h3>
-        <a class="text-link" href="#news">Read more</a>
-      </article>
-      <article class="news-card reveal">
-        <div class="news-art b" aria-hidden="true"><img src="./images/car-white.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <time datetime="2026-10-29">29 October 2026</time>
-        <h3>Stradale R takes pole at the season finale</h3>
-        <a class="text-link" href="#news">Read more</a>
-      </article>
-      <article class="news-card reveal">
-        <div class="news-art c" aria-hidden="true"><img src="./images/car-red.svg" alt="" width="600" height="200" loading="lazy"></div>
-        <time datetime="2026-10-03">3 October 2026</time>
-        <h3>New factory tour opens to visitors in spring</h3>
-        <a class="text-link" href="#news">Read more</a>
-      </article>
-    </div>
-  </section>
-
-</main>
-
-<!-- 5. Footer -->
-<footer class="site-footer dark" id="contact">
-  <div class="footer-top">
-    <div>
-      <a class="logo" href="#top" aria-label="Vanto Automobili, back to top">
-        <span class="logo-mark" aria-hidden="true"></span>
-        <span class="logo-text">Vanto</span>
-      </a>
-      <p class="footer-note">Via dei Motori 12, Modena, Italy</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#models">Models</a>
-      <a href="#heritage">Racing heritage</a>
-      <a href="#news">News</a>
-      <a href="mailto:hello@vanto.example">hello@vanto.example</a>
-    </nav>
   </div>
-  <p class="legal">&copy; 2026 Vanto Automobili. A fictional brand made for a demo page.</p>
-</footer>
 
-<script src="./script.js" defer></script>
+  <!-- 2. ASOSIY HEADER VA DORI QIDIRUV MAYDONI -->
+  <header class="main-header sticky-top">
+    <div class="container py-3">
+      <div class="row align-items-center g-3">
+        <!-- Logo -->
+        <div class="col-6 col-lg-3">
+          <a href="#hero" class="brand-logo d-flex align-items-center gap-2 text-decoration-none">
+            <span class="logo-icon"><i class="bi bi-capsule-pill"></i></span>
+            <div>
+              <span class="logo-text d-block">APTEKA<span class="text-success">.UZ</span></span>
+              <span class="logo-sub d-block">Onlayn dorixona xizmati</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Savat tugmasi -->
+        <div class="col-6 col-lg-3 order-lg-3 d-flex justify-content-end align-items-center gap-2">
+          <a href="#catalog" class="btn btn-light border d-none d-sm-inline-flex align-items-center gap-1">
+            <i class="bi bi-grid"></i> Katalog
+          </a>
+          <button class="btn btn-success position-relative d-flex align-items-center gap-2 px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            <i class="bi bi-bag-check-fill fs-5"></i>
+            <span class="d-none d-sm-inline fw-semibold">Savat</span>
+            <span class="badge rounded-pill bg-warning text-dark" id="cartCount">0</span>
+          </button>
+        </div>
+
+        <!-- Tepadagi dori qidirish joyi -->
+        <div class="col-12 col-lg-6 order-lg-2">
+          <form id="topSearchForm" class="search-wrapper position-relative d-flex">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control form-control-lg ps-5 pe-5"
+              placeholder="Dori nomini yozing: Nurofen, Paratsetamol, Vitamin D3..."
+            />
+            <button type="button" id="clearSearchBtn" class="btn btn-sm clear-search-btn d-none" title="Tozalash">
+              <i class="bi bi-x-lg"></i>
+            </button>
+            <button type="submit" class="btn btn-success ms-2 px-4 fw-semibold">Qidirish</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tezkor qidiruv so'zlari -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2 small">
+        <span class="text-muted">Ko‘p qidirilganlar:</span>
+        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Nurofen">Nurofen</button>
+        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Vitamin D3">Vitamin D3</button>
+        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="TeraFlu">TeraFlu</button>
+        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Paratsetamol">Paratsetamol</button>
+        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Tonometr">Tonometr</button>
+      </div>
+    </div>
+
+    <!-- Pastki navigatsiya menyusi -->
+    <nav class="sub-nav border-top">
+      <div class="container">
+        <ul class="nav py-1 flex-nowrap overflow-auto gap-2">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Kategoriyalar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#catalog">Barcha dorilar (16)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#promo">Aksiyalar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#brands">Brendlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#branches">Dorixona filiallari</a></li>
+          <li class="nav-item"><a class="nav-link" href="#articles">Salomatlik blogi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">Savol-javob</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 3. ASOSIY SLIDER (HERO CAROUSEL) -->
+  <section id="hero" class="py-4">
+    <div class="container">
+      <div id="pharmacyCarousel" class="carousel slide rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="hero-banner banner-green">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge bg-white text-success mb-3 px-3 py-2 rounded-pill fw-semibold">
+                    Sertifikatlangan dori vositalari
+                  </span>
+                  <h1 class="display-6 fw-bold text-white mb-3">
+                    Kerakli dorilarni uydan chiqmasdan toping va buyurtma bering
+                  </h1>
+                  <p class="text-white-50 fs-6 mb-4">
+                    10 000 dan ortiq original dori vositalari, vitaminlar, bolalar parvarishi va tibbiy texnikalar eng qulay narxlarda.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="#catalog" class="btn btn-light text-success fw-bold px-4 py-2">Katalogni ko‘rish</a>
+                    <a href="#promo" class="btn btn-outline-light px-4 py-2">Chegirmalar</a>
+                  </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Dorixona mahsulotlari" class="img-fluid rounded-4 hero-img shadow" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-banner banner-teal">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
+                    Immunitet himoyasi
+                  </span>
+                  <h1 class="display-6 fw-bold text-white mb-3">
+                    Vitamin va minerallar kompleksiga 25% gacha chegirma
+                  </h1>
+                  <p class="text-white-50 fs-6 mb-4">
+                    Vitamin D3, Vitamin C, Omega-3, Magne B6 va bolalar uchun maxsus multivitamin to‘plamlari.
+                  </p>
+                  <a href="#catalog" class="btn btn-warning text-dark fw-bold px-4 py-2">Vitaminlarni tanlash</a>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=800&q=80" alt="Vitaminlar" class="img-fluid rounded-4 hero-img shadow" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-banner banner-blue">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+                    Tezkor yetkazib berish
+                  </span>
+                  <h1 class="display-6 fw-bold text-white mb-3">
+                    Toshkent bo‘ylab 45 daqiqada eshigingizgacha yetkazamiz
+                  </h1>
+                  <p class="text-white-50 fs-6 mb-4">
+                    Harorat rejimiga rioya qilingan holda maxsus termokonteynerlarda xavfsiz yetkazib berish xizmati.
+                  </p>
+                  <a href="#branches" class="btn btn-light text-primary fw-bold px-4 py-2">Filiallarni ko‘rish</a>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80" alt="Dorixona xizmati" class="img-fluid rounded-4 hero-img shadow" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#pharmacyCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#pharmacyCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+
+      <!-- Tezkor afzalliklar -->
+      <div class="row g-3 mt-3">
+        <div class="col-6 col-md-3 reveal-item">
+          <div class="feature-mini-card">
+            <i class="bi bi-patch-check-fill text-success"></i>
+            <div>
+              <h6>100% Original</h6>
+              <p>Rasmiy sertifikatli dorilar</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal-item">
+          <div class="feature-mini-card">
+            <i class="bi bi-truck text-success"></i>
+            <div>
+              <h6>Tez yetkazish</h6>
+              <p>Shahar bo‘ylab 45 daqiqada</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal-item">
+          <div class="feature-mini-card">
+            <i class="bi bi-headset text-success"></i>
+            <div>
+              <h6>Farmatsevt yordami</h6>
+              <p>Bepul onlayn maslahat</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal-item">
+          <div class="feature-mini-card">
+            <i class="bi bi-wallet2 text-success"></i>
+            <div>
+              <h6>Qulay to‘lov</h6>
+              <p>Naqd, Payme, Click, Uzum</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OMMABOP KATEGORIYALAR -->
+  <section id="categories" class="py-5 bg-soft">
+    <div class="container">
+      <div class="mb-4 reveal-item">
+        <h2 class="section-title mb-1">Ommabop kategoriyalar</h2>
+        <p class="text-muted mb-0">Kerakli bo‘limni tanlab dori vositalarini tezkor saralang</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card active" data-cat="all">
+            <div class="cat-icon"><i class="bi bi-grid-fill"></i></div>
+            <h6>Barchasi</h6>
+            <span>16 mahsulot</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card" data-cat="ogriq">
+            <div class="cat-icon"><i class="bi bi-bandaid-fill"></i></div>
+            <h6>Og‘riq va isitma</h6>
+            <span>4 mahsulot</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card" data-cat="vitamin">
+            <div class="cat-icon"><i class="bi bi-sun-fill"></i></div>
+            <h6>Vitaminlar</h6>
+            <span>4 mahsulot</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card" data-cat="shamollash">
+            <div class="cat-icon"><i class="bi bi-lungs-fill"></i></div>
+            <h6>Shamollash va gripp</h6>
+            <span>3 mahsulot</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card" data-cat="yurak">
+            <div class="cat-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <h6>Yurak va bosim</h6>
+            <span>3 mahsulot</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="category-card" data-cat="texnika">
+            <div class="cat-icon"><i class="bi bi-thermometer-half"></i></div>
+            <h6>Tibbiy texnika</h6>
+            <span>2 mahsulot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DORILAR VA MAHSULOTLAR KATALOGI (16 TA ALOHIDA RASMLI CARD) -->
+  <section id="catalog" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 reveal-item">
+        <div>
+          <h2 class="section-title mb-1">Dorilar va sog‘liq mahsulotlari katalogi</h2>
+          <p class="text-muted mb-0" id="resultCountText">Jami 16 ta mahsulot ko‘rsatilmoqda</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn filter-pill active" data-cat="all">Barchasi</button>
+          <button class="btn filter-pill" data-cat="ogriq">Og‘riq va isitma</button>
+          <button class="btn filter-pill" data-cat="vitamin">Vitaminlar</button>
+          <button class="btn filter-pill" data-cat="shamollash">Shamollash</button>
+          <button class="btn filter-pill" data-cat="yurak">Yurak-qon tomir</button>
+          <button class="btn filter-pill" data-cat="texnika">Tibbiy texnika</button>
+        </div>
+      </div>
+
+      <!-- Cardlar shu yerga chiziladi -->
+      <div class="row g-4" id="productsGrid"></div>
+
+      <!-- Qidiruv natijasi topilmaganda -->
+      <div id="emptyResult" class="text-center py-5 d-none">
+        <i class="bi bi-search fs-1 text-muted"></i>
+        <h5 class="mt-3">So‘rovingiz bo‘yicha dori topilmadi</h5>
+        <p class="text-muted">Boshqa dori nomini yozib ko‘ring yoki barcha kategoriyalarni tanlang.</p>
+        <button class="btn btn-success" id="resetFiltersBtn">Barcha dorilarni ko‘rsatish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MAXSUS AKSIYALAR VA CHEGIRMALAR -->
+  <section id="promo" class="py-5 bg-soft">
+    <div class="container">
+      <div class="mb-4 reveal-item">
+        <h2 class="section-title mb-1">Haftalik aksiyalar va maxsus takliflar</h2>
+        <p class="text-muted mb-0">Eng ko‘p so‘raladigan tibbiy to‘plamlar chegirma narxlarda</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 reveal-item">
+          <div class="promo-card promo-card-1 h-100">
+            <div class="row align-items-center g-3">
+              <div class="col-7">
+                <span class="badge bg-danger mb-2">-20% CHEGIRMA</span>
+                <h4 class="fw-bold">Oilaviy birinchi yordam qutisi</h4>
+                <p class="small text-muted mb-3">
+                  Isitma tushiruvchi, antiseptik, bog‘lov materiallari va og‘riq qoldiruvchi vositalar to‘plami.
+                </p>
+                <button class="btn btn-success btn-sm quick-add-promo" data-id="1">
+                  To‘plamni savatga qo‘shish
+                </button>
+              </div>
+              <div class="col-5">
+                <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80" alt="Birinchi yordam" class="img-fluid rounded-3" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 reveal-item">
+          <div class="promo-card promo-card-2 h-100">
+            <div class="row align-items-center g-3">
+              <div class="col-7">
+                <span class="badge bg-success mb-2">BEPUL YETKAZISH</span>
+                <h4 class="fw-bold">200 000 so‘mdan yuqori buyurtmalarga</h4>
+                <p class="small text-muted mb-3">
+                  Toshkent shahri ichida barcha buyurtmalar kuryer orqali mutlaqo bepul yetkazib beriladi.
+                </p>
+                <a href="#catalog" class="btn btn-outline-success btn-sm">Xaridni boshlash</a>
+              </div>
+              <div class="col-5">
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80" alt="Bepul yetkazish" class="img-fluid rounded-3" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MASHHUR ISHLAB CHIQARUVCHILAR VA BRENDLAR -->
+  <section id="brands" class="py-5">
+    <div class="container">
+      <div class="mb-4 reveal-item">
+        <h2 class="section-title mb-1">Hamkor farmatsevtika brendlari</h2>
+        <p class="text-muted mb-0">Jahonning yetakchi dori ishlab chiqaruvchi kompaniyalari mahsulotlari</p>
+      </div>
+
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">BAYER</h6>
+            <span class="small text-muted">Germaniya</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">SANOFI</h6>
+            <span class="small text-muted">Fransiya</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">SOLGAR</h6>
+            <span class="small text-muted">AQSH</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">SANDOZ</h6>
+            <span class="small text-muted">Shveytsariya</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">OMRON</h6>
+            <span class="small text-muted">Yaponiya</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 reveal-item">
+          <div class="brand-box">
+            <h6 class="fw-bold mb-1">TAKEDA</h6>
+            <span class="small text-muted">Yaponiya</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DORIXONA FILIALLARI -->
+  <section id="branches" class="py-5 bg-soft">
+    <div class="container">
+      <div class="mb-4 reveal-item">
+        <h2 class="section-title mb-1">Toshkent shahridagi dorixona filiallarimiz</h2>
+        <p class="text-muted mb-0">O‘zingizga yaqin filialdan buyurtmani olib ketishingiz ham mumkin</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal-item">
+          <div class="branch-card h-100">
+            <span class="badge bg-success mb-2">24/7 Ochiq</span>
+            <h5 class="fw-bold">Yunusobod filiali (Markaziy)</h5>
+            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Yunusobod tumani, Amir Temur shoh ko‘chasi, 88-uy</p>
+            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-01</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="branch-card h-100">
+            <span class="badge bg-success mb-2">24/7 Ochiq</span>
+            <h5 class="fw-bold">Chilonzor filiali</h5>
+            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Chilonzor tumani, Bunyodkor shoh ko‘chasi, 42-uy</p>
+            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-02</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="branch-card h-100">
+            <span class="badge bg-primary mb-2">08:00 – 23:00</span>
+            <h5 class="fw-bold">Mirzo Ulug‘bek filiali</h5>
+            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li, 105-uy</p>
+            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-03</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SALOMATLIK BLOGI VA FOYDALI MAQOLALAR -->
+  <section id="articles" class="py-5">
+    <div class="container">
+      <div class="mb-4 reveal-item">
+        <h2 class="section-title mb-1">Salomatlik blogi va mutaxassis maslahatlari</h2>
+        <p class="text-muted mb-0">Dorilarni to‘g‘ri qabul qilish va sog‘lom turmush tarzi bo‘yicha maqolalar</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal-item">
+          <div class="blog-card h-100">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Vitamin D3" />
+            </div>
+            <div class="p-4">
+              <span class="badge bg-success-subtle text-success mb-2">Vitaminlar</span>
+              <h5>Vitamin D3 ni qachon va qanday dozada ichish kerak?</h5>
+              <p class="small text-muted mb-0">
+                Kuz va qish oylarida quyosh nuri kamayishi sababli organizmda D3 yetishmovchiligi kuzatiladi. Mutaxassis tavsiyalari bilan tanishing.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="blog-card h-100">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Uy dorixonasi" />
+            </div>
+            <div class="p-4">
+              <span class="badge bg-primary-subtle text-primary mb-2">Maslahat</span>
+              <h5>Uy dorixonasini qanday to‘g‘ri saqlash lozim?</h5>
+              <p class="small text-muted mb-0">
+                Dorilarning yaroqlilik muddati va saqlash haroratiga rioya qilish ularning samaradorligi va xavfsizligi uchun muhim.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="blog-card h-100">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="Qon bosimi" />
+            </div>
+            <div class="p-4">
+              <span class="badge bg-warning-subtle text-dark mb-2">Profilaktika</span>
+              <h5>Qon bosimini uyda to‘g‘ri o‘lchash qoidalari</h5>
+              <p class="small text-muted mb-0">
+                Avtomat tonometr yordamida aniq natija olish uchun o‘lchashdan 15 daqiqa oldin tinch holatda o‘tirish tavsiya etiladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. KO'P BERILADIGAN SAVOLLAR (FAQ) -->
+  <section id="faq" class="py-5 bg-soft">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5 reveal-item">
+          <span class="badge bg-success mb-2">Yordam markazi</span>
+          <h2 class="section-title mb-3">Ko‘p beriladigan savollar</h2>
+          <p class="text-muted">
+            Buyurtma berish, yetkazib berish va retseptli dorilar bo‘yicha eng ko‘p beriladigan savollarga javoblar.
+          </p>
+          <div class="p-3 bg-white rounded-3 border mt-3">
+            <h6 class="fw-bold mb-1"><i class="bi bi-telephone-outbound text-success me-2"></i>Farmatsevt bilan bog‘lanish</h6>
+            <p class="small text-muted mb-0">Har kuni 24 soat davomida: <strong>+998 (71) 200-07-07</strong></p>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-item">
+          <div class="accordion" id="pharmacyFaq">
+            <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  1. Buyurtma necha daqiqada yetkazib beriladi?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pharmacyFaq">
+                <div class="accordion-body text-muted small">
+                  Toshkent shahri bo‘ylab tezkor yetkazib berish xizmati 45–60 daqiqa ichida amalga oshiriladi. Viloyat markazlariga 1–2 ish kuni ichida yetkaziladi.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  2. Barcha dorilar sertifikatlanganmi?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pharmacyFaq">
+                <div class="accordion-body text-muted small">
+                  Ha, APTEKA.UZ katalogidagi barcha dori vositalari va tibbiy mahsulotlar rasmiy distribyutorlardan olinadi va muvofiqlik sertifikatiga ega.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 overflow-hidden shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  3. Qanday to‘lov usullari mavjud?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pharmacyFaq">
+                <div class="accordion-body text-muted small">
+                  Buyurtma qabul qilinganda naqd pul orqali, shuningdek Uzcard, Humo, Payme, Click va Uzum Bank ilovalari orqali to‘lash mumkin.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. BATAFSIL FOOTER -->
+  <footer id="footer" class="pharmacy-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+        <div class="col-lg-4">
+          <h4 class="text-white fw-bold mb-3">APTEKA<span class="text-success">.UZ</span></h4>
+          <p class="small text-light-muted">
+            O‘zbekistondagi ishonchli onlayn dorixona platformasi. Siz va oilangiz salomatligi uchun sifatli dori vositalarini qulay narxlarda taqdim etamiz.
+          </p>
+          <p class="small text-warning mb-0">
+            <i class="bi bi-exclamation-circle me-1"></i> Dori vositalarini qo‘llashdan oldin shifokor bilan maslahatlashing.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white mb-3">Kategoriyalar</h6>
+          <ul class="list-unstyled footer-list small">
+            <li><a href="#catalog">Og‘riq qoldiruvchilar</a></li>
+            <li><a href="#catalog">Vitamin va BAA</a></li>
+            <li><a href="#catalog">Shamollashga qarshi</a></li>
+            <li><a href="#catalog">Tibbiy texnika</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white mb-3">Mijozlar uchun</h6>
+          <ul class="list-unstyled footer-list small">
+            <li><a href="#promo">Aksiyalar va chegirmalar</a></li>
+            <li><a href="#branches">Dorixona filiallari</a></li>
+            <li><a href="#articles">Salomatlik blogi</a></li>
+            <li><a href="#faq">Ko‘p beriladigan savollar</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="text-white mb-3">Aloqa ma’lumotlari</h6>
+          <p class="small text-light-muted mb-1"><i class="bi bi-telephone me-2 text-success"></i> +998 (71) 200-07-07</p>
+          <p class="small text-light-muted mb-1"><i class="bi bi-envelope me-2 text-success"></i> info@apteka.uz</p>
+          <p class="small text-light-muted mb-0"><i class="bi bi-geo-alt me-2 text-success"></i> Toshkent sh., Yunusobod tumani, 4-mavze</p>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-light-muted">
+        <span>© 2026 APTEKA.UZ — Barcha huquqlar himoyalangan.</span>
+        <button id="scrollTopBtn" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-arrow-up"></i> Yuqoriga
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 12. SAVAT (OFFCANVAS PANEL) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold">
+        <i class="bi bi-bag-check text-success me-2"></i>Sizning savatingiz
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto"></div>
+
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Jami summa:</span>
+          <span class="fs-5 fw-bold text-success" id="cartTotalPrice">0 so‘m</span>
+        </div>
+
+        <form id="checkoutForm">
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm" placeholder="Ismingiz" required />
+          </div>
+          <div class="mb-2">
+            <input type="tel" class="form-control form-control-sm" placeholder="Telefon (+998 90 123 45 67)" required />
+          </div>
+          <div class="mb-3">
+            <input type="text" class="form-control form-control-sm" placeholder="Yetkazib berish manzili" required />
+          </div>
+          <button type="submit" class="btn btn-success w-100 fw-semibold" id="orderSubmitBtn" disabled>
+            Buyurtmani rasmiylashtirish
+          </button>
+        </form>
+
+        <div id="orderSuccessAlert" class="alert alert-success mt-3 py-2 small d-none mb-0">
+          Buyurtmangiz qabul qilindi! Kuryerimiz tez orada bog‘lanadi.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Savatga qo'shilganda bildirishnoma -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText">Mahsulot savatga qo‘shildi!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery va Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Asosiy JS -->
+  <script src="./index.js"></script>
 </body>
 </html>
