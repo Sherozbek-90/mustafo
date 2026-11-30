@@ -3,630 +3,548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APTEKA.UZ — Onlayn Dorixona va Dori Qidiruv Tizimi</title>
+  <title>GIH — Ko‘p tarmoqli zamonaviy shifoxona</title>
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Asosiy CSS -->
+  <!-- Google Fonts (Klassik sarlavha + Zamonaviy asosiy matn) -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Asosiy CSS fayl -->
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
-  <!-- 1. YUQORI ALOQA VA MA'LUMOT PANELI -->
-  <div class="top-header py-2">
+  <!-- 1. YUQORI ALOQA PANELI (TOP BAR) -->
+  <div class="top-bar py-2">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-      <div class="d-flex flex-wrap align-items-center gap-3">
-        <span><i class="bi bi-geo-alt-fill text-success me-1"></i> Toshkent sh. va O‘zbekiston bo‘ylab yetkazib berish</span>
-        <span class="d-none d-md-inline"><i class="bi bi-clock-fill text-success me-1"></i> Ish tartibi: 24/7 (Kecha-kunduz)</span>
+      <div class="d-flex flex-wrap gap-3">
+        <span><i class="bi bi-geo-alt-fill me-1 text-gold"></i> Toshkent sh., Shifokorlar ko‘chasi, 12-uy</span>
+        <span><i class="bi bi-clock-fill me-1 text-gold"></i> Dush – Shan: 08:00 – 20:00 (24/7 Tez yordam)</span>
       </div>
       <div class="d-flex align-items-center gap-3">
-        <a href="tel:+998712000707" class="top-phone">
-          <i class="bi bi-telephone-fill text-success me-1"></i> +998 (71) 200-07-07
+        <a href="tel:+998712000000" class="top-link">
+          <i class="bi bi-telephone-fill me-1 text-gold"></i> +998 (71) 200-00-00
         </a>
-        <div class="lang-box">
-          <button type="button" class="lang-btn active">UZ</button>
-          <button type="button" class="lang-btn">RU</button>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. ASOSIY HEADER VA DORI QIDIRUV MAYDONI -->
-  <header class="main-header sticky-top">
-    <div class="container py-3">
-      <div class="row align-items-center g-3">
-        <!-- Logo -->
-        <div class="col-6 col-lg-3">
-          <a href="#hero" class="brand-logo d-flex align-items-center gap-2 text-decoration-none">
-            <span class="logo-icon"><i class="bi bi-capsule-pill"></i></span>
-            <div>
-              <span class="logo-text d-block">APTEKA<span class="text-success">.UZ</span></span>
-              <span class="logo-sub d-block">Onlayn dorixona xizmati</span>
-            </div>
-          </a>
+  <!-- 2. ASOSIY MENYU (NAVBAR) -->
+  <nav class="navbar navbar-expand-lg sticky-top main-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <span class="brand-badge"><i class="bi bi-hospital-fill"></i></span>
+        <div>
+          <span class="brand-title d-block">GIH CLINIC</span>
+          <span class="brand-sub d-block">Xalqaro tibbiyot markazi</span>
         </div>
+      </a>
 
-        <!-- Savat tugmasi -->
-        <div class="col-6 col-lg-3 order-lg-3 d-flex justify-content-end align-items-center gap-2">
-          <a href="#catalog" class="btn btn-light border d-none d-sm-inline-flex align-items-center gap-1">
-            <i class="bi bi-grid"></i> Katalog
-          </a>
-          <button class="btn btn-success position-relative d-flex align-items-center gap-2 px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
-            <i class="bi bi-bag-check-fill fs-5"></i>
-            <span class="d-none d-sm-inline fw-semibold">Savat</span>
-            <span class="badge rounded-pill bg-warning text-dark" id="cartCount">0</span>
-          </button>
-        </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <!-- Tepadagi dori qidirish joyi -->
-        <div class="col-12 col-lg-6 order-lg-2">
-          <form id="topSearchForm" class="search-wrapper position-relative d-flex">
-            <i class="bi bi-search search-icon"></i>
-            <input
-              type="text"
-              id="searchInput"
-              class="form-control form-control-lg ps-5 pe-5"
-              placeholder="Dori nomini yozing: Nurofen, Paratsetamol, Vitamin D3..."
-            />
-            <button type="button" id="clearSearchBtn" class="btn btn-sm clear-search-btn d-none" title="Tozalash">
-              <i class="bi bi-x-lg"></i>
-            </button>
-            <button type="submit" class="btn btn-success ms-2 px-4 fw-semibold">Qidirish</button>
-          </form>
-        </div>
-      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Shifoxona haqida</a></li>
+          <li class="nav-item"><a class="nav-link" href="#departments">Bo‘limlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Shifokorlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#news">Yangiliklar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Aloqa</a></li>
+        </ul>
 
-      <!-- Tezkor qidiruv so'zlari -->
-      <div class="d-flex flex-wrap align-items-center gap-2 mt-2 small">
-        <span class="text-muted">Ko‘p qidirilganlar:</span>
-        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Nurofen">Nurofen</button>
-        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Vitamin D3">Vitamin D3</button>
-        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="TeraFlu">TeraFlu</button>
-        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Paratsetamol">Paratsetamol</button>
-        <button type="button" class="btn btn-light btn-sm py-0 px-2 border quick-search-tag" data-word="Tonometr">Tonometr</button>
+        <button class="btn btn-classic-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+          <i class="bi bi-calendar2-check me-1"></i> Qabulga yozilish
+        </button>
       </div>
     </div>
+  </nav>
 
-    <!-- Pastki navigatsiya menyusi -->
-    <nav class="sub-nav border-top">
-      <div class="container">
-        <ul class="nav py-1 flex-nowrap overflow-auto gap-2">
-          <li class="nav-item"><a class="nav-link active" href="#hero">Bosh sahifa</a></li>
-          <li class="nav-item"><a class="nav-link" href="#categories">Kategoriyalar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#catalog">Barcha dorilar (16)</a></li>
-          <li class="nav-item"><a class="nav-link" href="#promo">Aksiyalar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#brands">Brendlar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#branches">Dorixona filiallari</a></li>
-          <li class="nav-item"><a class="nav-link" href="#articles">Salomatlik blogi</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">Savol-javob</a></li>
-        </ul>
+  <!-- 3. ASOSIY SLIDER (HERO SECTION) -->
+  <section id="hero" class="hero-section">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
       </div>
-    </nav>
-  </header>
 
-  <!-- 3. ASOSIY SLIDER (HERO CAROUSEL) -->
-  <section id="hero" class="py-4">
-    <div class="container">
-      <div id="pharmacyCarousel" class="carousel slide rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="0" class="active"></button>
-          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="1"></button>
-          <button type="button" data-bs-target="#pharmacyCarousel" data-bs-slide-to="2"></button>
-        </div>
-
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="hero-banner banner-green">
-              <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                  <span class="badge bg-white text-success mb-3 px-3 py-2 rounded-pill fw-semibold">
-                    Sertifikatlangan dori vositalari
-                  </span>
-                  <h1 class="display-6 fw-bold text-white mb-3">
-                    Kerakli dorilarni uydan chiqmasdan toping va buyurtma bering
-                  </h1>
-                  <p class="text-white-50 fs-6 mb-4">
-                    10 000 dan ortiq original dori vositalari, vitaminlar, bolalar parvarishi va tibbiy texnikalar eng qulay narxlarda.
+      <div class="carousel-inner">
+        <!-- 1-slayd -->
+        <div class="carousel-item active">
+          <div class="hero-slide" style="background-image: linear-gradient(90deg, rgba(13, 38, 68, 0.90) 0%, rgba(13, 38, 68, 0.50) 100%), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80');">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-7 text-white hero-content">
+                  <span class="hero-tag">Zamonaviy klassik tibbiyot markazi</span>
+                  <h1 class="hero-title mt-2">Salomatligingiz — eng oliy qadriyatimiz</h1>
+                  <p class="hero-desc mt-3">
+                    Tajribali shifokorlar, xalqaro darajadagi diagnostika uskunalari va har bir bemorga g‘amxo‘rlik bilan yondashuv.
                   </p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a href="#catalog" class="btn btn-light text-success fw-bold px-4 py-2">Katalogni ko‘rish</a>
-                    <a href="#promo" class="btn btn-outline-light px-4 py-2">Chegirmalar</a>
+                  <div class="d-flex flex-wrap gap-3 mt-4">
+                    <button class="btn btn-classic-gold btn-lg" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                      Onlayn qabulga yozilish
+                    </button>
+                    <a href="#departments" class="btn btn-outline-light btn-lg">Bo‘limlar bilan tanishish</a>
                   </div>
                 </div>
-                <div class="col-lg-5 text-center">
-                  <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Dorixona mahsulotlari" class="img-fluid rounded-4 hero-img shadow" />
-                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="carousel-item">
-            <div class="hero-banner banner-teal">
-              <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                  <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
-                    Immunitet himoyasi
-                  </span>
-                  <h1 class="display-6 fw-bold text-white mb-3">
-                    Vitamin va minerallar kompleksiga 25% gacha chegirma
-                  </h1>
-                  <p class="text-white-50 fs-6 mb-4">
-                    Vitamin D3, Vitamin C, Omega-3, Magne B6 va bolalar uchun maxsus multivitamin to‘plamlari.
+        <!-- 2-slayd -->
+        <div class="carousel-item">
+          <div class="hero-slide" style="background-image: linear-gradient(90deg, rgba(13, 38, 68, 0.90) 0%, rgba(13, 38, 68, 0.50) 100%), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1600&q=80');">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-7 text-white hero-content">
+                  <span class="hero-tag">Aniq tashxis va samarali davolash</span>
+                  <h1 class="hero-title mt-2">Ko‘p tarmoqli klinika va malakali mutaxassislar</h1>
+                  <p class="hero-desc mt-3">
+                    Kardiologiya, nevrologiya, jarrohlik, terapiya va laboratoriya yo‘nalishlarida to‘liq tibbiy tekshiruv va statsionar yordam.
                   </p>
-                  <a href="#catalog" class="btn btn-warning text-dark fw-bold px-4 py-2">Vitaminlarni tanlash</a>
-                </div>
-                <div class="col-lg-5 text-center">
-                  <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=800&q=80" alt="Vitaminlar" class="img-fluid rounded-4 hero-img shadow" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="hero-banner banner-blue">
-              <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                  <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
-                    Tezkor yetkazib berish
-                  </span>
-                  <h1 class="display-6 fw-bold text-white mb-3">
-                    Toshkent bo‘ylab 45 daqiqada eshigingizgacha yetkazamiz
-                  </h1>
-                  <p class="text-white-50 fs-6 mb-4">
-                    Harorat rejimiga rioya qilingan holda maxsus termokonteynerlarda xavfsiz yetkazib berish xizmati.
-                  </p>
-                  <a href="#branches" class="btn btn-light text-primary fw-bold px-4 py-2">Filiallarni ko‘rish</a>
-                </div>
-                <div class="col-lg-5 text-center">
-                  <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80" alt="Dorixona xizmati" class="img-fluid rounded-4 hero-img shadow" />
+                  <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="#doctors" class="btn btn-classic-gold btn-lg">Shifokorlarni ko‘rish</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg">Manzil va aloqa</a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#pharmacyCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#pharmacyCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-        </button>
       </div>
 
-      <!-- Tezkor afzalliklar -->
-      <div class="row g-3 mt-3">
-        <div class="col-6 col-md-3 reveal-item">
-          <div class="feature-mini-card">
-            <i class="bi bi-patch-check-fill text-success"></i>
-            <div>
-              <h6>100% Original</h6>
-              <p>Rasmiy sertifikatli dorilar</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 reveal-item">
-          <div class="feature-mini-card">
-            <i class="bi bi-truck text-success"></i>
-            <div>
-              <h6>Tez yetkazish</h6>
-              <p>Shahar bo‘ylab 45 daqiqada</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 reveal-item">
-          <div class="feature-mini-card">
-            <i class="bi bi-headset text-success"></i>
-            <div>
-              <h6>Farmatsevt yordami</h6>
-              <p>Bepul onlayn maslahat</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 reveal-item">
-          <div class="feature-mini-card">
-            <i class="bi bi-wallet2 text-success"></i>
-            <div>
-              <h6>Qulay to‘lov</h6>
-              <p>Naqd, Payme, Click, Uzum</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
     </div>
-  </section>
 
-  <!-- 4. OMMABOP KATEGORIYALAR -->
-  <section id="categories" class="py-5 bg-soft">
-    <div class="container">
-      <div class="mb-4 reveal-item">
-        <h2 class="section-title mb-1">Ommabop kategoriyalar</h2>
-        <p class="text-muted mb-0">Kerakli bo‘limni tanlab dori vositalarini tezkor saralang</p>
-      </div>
-
-      <div class="row g-3">
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card active" data-cat="all">
-            <div class="cat-icon"><i class="bi bi-grid-fill"></i></div>
-            <h6>Barchasi</h6>
-            <span>16 mahsulot</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card" data-cat="ogriq">
-            <div class="cat-icon"><i class="bi bi-bandaid-fill"></i></div>
-            <h6>Og‘riq va isitma</h6>
-            <span>4 mahsulot</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card" data-cat="vitamin">
-            <div class="cat-icon"><i class="bi bi-sun-fill"></i></div>
-            <h6>Vitaminlar</h6>
-            <span>4 mahsulot</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card" data-cat="shamollash">
-            <div class="cat-icon"><i class="bi bi-lungs-fill"></i></div>
-            <h6>Shamollash va gripp</h6>
-            <span>3 mahsulot</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card" data-cat="yurak">
-            <div class="cat-icon"><i class="bi bi-heart-pulse-fill"></i></div>
-            <h6>Yurak va bosim</h6>
-            <span>3 mahsulot</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="category-card" data-cat="texnika">
-            <div class="cat-icon"><i class="bi bi-thermometer-half"></i></div>
-            <h6>Tibbiy texnika</h6>
-            <span>2 mahsulot</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. DORILAR VA MAHSULOTLAR KATALOGI (16 TA ALOHIDA RASMLI CARD) -->
-  <section id="catalog" class="py-5">
-    <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 reveal-item">
-        <div>
-          <h2 class="section-title mb-1">Dorilar va sog‘liq mahsulotlari katalogi</h2>
-          <p class="text-muted mb-0" id="resultCountText">Jami 16 ta mahsulot ko‘rsatilmoqda</p>
-        </div>
-
-        <div class="d-flex flex-wrap gap-2">
-          <button class="btn filter-pill active" data-cat="all">Barchasi</button>
-          <button class="btn filter-pill" data-cat="ogriq">Og‘riq va isitma</button>
-          <button class="btn filter-pill" data-cat="vitamin">Vitaminlar</button>
-          <button class="btn filter-pill" data-cat="shamollash">Shamollash</button>
-          <button class="btn filter-pill" data-cat="yurak">Yurak-qon tomir</button>
-          <button class="btn filter-pill" data-cat="texnika">Tibbiy texnika</button>
-        </div>
-      </div>
-
-      <!-- Cardlar shu yerga chiziladi -->
-      <div class="row g-4" id="productsGrid"></div>
-
-      <!-- Qidiruv natijasi topilmaganda -->
-      <div id="emptyResult" class="text-center py-5 d-none">
-        <i class="bi bi-search fs-1 text-muted"></i>
-        <h5 class="mt-3">So‘rovingiz bo‘yicha dori topilmadi</h5>
-        <p class="text-muted">Boshqa dori nomini yozib ko‘ring yoki barcha kategoriyalarni tanlang.</p>
-        <button class="btn btn-success" id="resetFiltersBtn">Barcha dorilarni ko‘rsatish</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. MAXSUS AKSIYALAR VA CHEGIRMALAR -->
-  <section id="promo" class="py-5 bg-soft">
-    <div class="container">
-      <div class="mb-4 reveal-item">
-        <h2 class="section-title mb-1">Haftalik aksiyalar va maxsus takliflar</h2>
-        <p class="text-muted mb-0">Eng ko‘p so‘raladigan tibbiy to‘plamlar chegirma narxlarda</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-6 reveal-item">
-          <div class="promo-card promo-card-1 h-100">
-            <div class="row align-items-center g-3">
-              <div class="col-7">
-                <span class="badge bg-danger mb-2">-20% CHEGIRMA</span>
-                <h4 class="fw-bold">Oilaviy birinchi yordam qutisi</h4>
-                <p class="small text-muted mb-3">
-                  Isitma tushiruvchi, antiseptik, bog‘lov materiallari va og‘riq qoldiruvchi vositalar to‘plami.
-                </p>
-                <button class="btn btn-success btn-sm quick-add-promo" data-id="1">
-                  To‘plamni savatga qo‘shish
-                </button>
-              </div>
-              <div class="col-5">
-                <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80" alt="Birinchi yordam" class="img-fluid rounded-3" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 reveal-item">
-          <div class="promo-card promo-card-2 h-100">
-            <div class="row align-items-center g-3">
-              <div class="col-7">
-                <span class="badge bg-success mb-2">BEPUL YETKAZISH</span>
-                <h4 class="fw-bold">200 000 so‘mdan yuqori buyurtmalarga</h4>
-                <p class="small text-muted mb-3">
-                  Toshkent shahri ichida barcha buyurtmalar kuryer orqali mutlaqo bepul yetkazib beriladi.
-                </p>
-                <a href="#catalog" class="btn btn-outline-success btn-sm">Xaridni boshlash</a>
-              </div>
-              <div class="col-5">
-                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80" alt="Bepul yetkazish" class="img-fluid rounded-3" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. MASHHUR ISHLAB CHIQARUVCHILAR VA BRENDLAR -->
-  <section id="brands" class="py-5">
-    <div class="container">
-      <div class="mb-4 reveal-item">
-        <h2 class="section-title mb-1">Hamkor farmatsevtika brendlari</h2>
-        <p class="text-muted mb-0">Jahonning yetakchi dori ishlab chiqaruvchi kompaniyalari mahsulotlari</p>
-      </div>
-
-      <div class="row g-3 text-center">
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">BAYER</h6>
-            <span class="small text-muted">Germaniya</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">SANOFI</h6>
-            <span class="small text-muted">Fransiya</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">SOLGAR</h6>
-            <span class="small text-muted">AQSH</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">SANDOZ</h6>
-            <span class="small text-muted">Shveytsariya</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">OMRON</h6>
-            <span class="small text-muted">Yaponiya</span>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal-item">
-          <div class="brand-box">
-            <h6 class="fw-bold mb-1">TAKEDA</h6>
-            <span class="small text-muted">Yaponiya</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. DORIXONA FILIALLARI -->
-  <section id="branches" class="py-5 bg-soft">
-    <div class="container">
-      <div class="mb-4 reveal-item">
-        <h2 class="section-title mb-1">Toshkent shahridagi dorixona filiallarimiz</h2>
-        <p class="text-muted mb-0">O‘zingizga yaqin filialdan buyurtmani olib ketishingiz ham mumkin</p>
-      </div>
-
+    <!-- 4. TEZKOR AFZALLIK CARDLARI -->
+    <div class="container quick-cards-wrapper">
       <div class="row g-4">
         <div class="col-md-4 reveal-item">
-          <div class="branch-card h-100">
-            <span class="badge bg-success mb-2">24/7 Ochiq</span>
-            <h5 class="fw-bold">Yunusobod filiali (Markaziy)</h5>
-            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Yunusobod tumani, Amir Temur shoh ko‘chasi, 88-uy</p>
-            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-01</p>
+          <div class="quick-card">
+            <div class="quick-icon"><i class="bi bi-heart-pulse"></i></div>
+            <h5>Aniq diagnostika</h5>
+            <p>Zamonaviy UTT, MRT, EKG va tezkor laboratoriya tahlillari bir joyda jamlangan.</p>
           </div>
         </div>
-
         <div class="col-md-4 reveal-item">
-          <div class="branch-card h-100">
-            <span class="badge bg-success mb-2">24/7 Ochiq</span>
-            <h5 class="fw-bold">Chilonzor filiali</h5>
-            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Chilonzor tumani, Bunyodkor shoh ko‘chasi, 42-uy</p>
-            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-02</p>
+          <div class="quick-card featured-card">
+            <div class="quick-icon"><i class="bi bi-award"></i></div>
+            <h5>Oliy toifali shifokorlar</h5>
+            <p>Ko‘p yillik amaliy tajribaga ega mutaxassislar har bir bemorga individual reja tuzadi.</p>
           </div>
         </div>
-
         <div class="col-md-4 reveal-item">
-          <div class="branch-card h-100">
-            <span class="badge bg-primary mb-2">08:00 – 23:00</span>
-            <h5 class="fw-bold">Mirzo Ulug‘bek filiali</h5>
-            <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i> Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li, 105-uy</p>
-            <p class="small text-muted mb-0"><i class="bi bi-telephone text-success me-1"></i> +998 (71) 200-07-03</p>
+          <div class="quick-card">
+            <div class="quick-icon"><i class="bi bi-shield-check"></i></div>
+            <h5>Qulay statsionar</h5>
+            <p>Barcha qulayliklarga ega shinam palatalar va 24 soatlik tibbiy nazorat tizimi.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. SALOMATLIK BLOGI VA FOYDALI MAQOLALAR -->
-  <section id="articles" class="py-5">
+  <!-- 5. SHIFOXONA HAQIDA VA STATISTIKA -->
+  <section id="about" class="section-padding">
     <div class="container">
-      <div class="mb-4 reveal-item">
-        <h2 class="section-title mb-1">Salomatlik blogi va mutaxassis maslahatlari</h2>
-        <p class="text-muted mb-0">Dorilarni to‘g‘ri qabul qilish va sog‘lom turmush tarzi bo‘yicha maqolalar</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-4 reveal-item">
-          <div class="blog-card h-100">
-            <div class="blog-img-wrap">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Vitamin D3" />
-            </div>
-            <div class="p-4">
-              <span class="badge bg-success-subtle text-success mb-2">Vitaminlar</span>
-              <h5>Vitamin D3 ni qachon va qanday dozada ichish kerak?</h5>
-              <p class="small text-muted mb-0">
-                Kuz va qish oylarida quyosh nuri kamayishi sababli organizmda D3 yetishmovchiligi kuzatiladi. Mutaxassis tavsiyalari bilan tanishing.
-              </p>
-            </div>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-item">
+          <div class="about-img-box">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80" alt="Shifoxona jamoasi" class="img-fluid rounded-3 shadow" />
           </div>
         </div>
-
-        <div class="col-md-4 reveal-item">
-          <div class="blog-card h-100">
-            <div class="blog-img-wrap">
-              <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Uy dorixonasi" />
-            </div>
-            <div class="p-4">
-              <span class="badge bg-primary-subtle text-primary mb-2">Maslahat</span>
-              <h5>Uy dorixonasini qanday to‘g‘ri saqlash lozim?</h5>
-              <p class="small text-muted mb-0">
-                Dorilarning yaroqlilik muddati va saqlash haroratiga rioya qilish ularning samaradorligi va xavfsizligi uchun muhim.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 reveal-item">
-          <div class="blog-card h-100">
-            <div class="blog-img-wrap">
-              <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="Qon bosimi" />
-            </div>
-            <div class="p-4">
-              <span class="badge bg-warning-subtle text-dark mb-2">Profilaktika</span>
-              <h5>Qon bosimini uyda to‘g‘ri o‘lchash qoidalari</h5>
-              <p class="small text-muted mb-0">
-                Avtomat tonometr yordamida aniq natija olish uchun o‘lchashdan 15 daqiqa oldin tinch holatda o‘tirish tavsiya etiladi.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. KO'P BERILADIGAN SAVOLLAR (FAQ) -->
-  <section id="faq" class="py-5 bg-soft">
-    <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-5 reveal-item">
-          <span class="badge bg-success mb-2">Yordam markazi</span>
-          <h2 class="section-title mb-3">Ko‘p beriladigan savollar</h2>
-          <p class="text-muted">
-            Buyurtma berish, yetkazib berish va retseptli dorilar bo‘yicha eng ko‘p beriladigan savollarga javoblar.
+        <div class="col-lg-6 reveal-item">
+          <span class="section-tag">Shifoxona haqida</span>
+          <h2 class="section-title mt-2">An’anaviy ishonch va zamonaviy tibbiyot uyg‘unligi</h2>
+          <p class="text-muted mt-3">
+            Bizning shifoxonamiz bemorlarga yuqori aniqlikdagi diagnostika, ambulator maslahat va statsionar davolash xizmatlarini ko‘rsatadi. Sokin muhit, tozalik va xalqaro protokollar asosida xizmat ko‘rsatamiz.
           </p>
-          <div class="p-3 bg-white rounded-3 border mt-3">
-            <h6 class="fw-bold mb-1"><i class="bi bi-telephone-outbound text-success me-2"></i>Farmatsevt bilan bog‘lanish</h6>
-            <p class="small text-muted mb-0">Har kuni 24 soat davomida: <strong>+998 (71) 200-07-07</strong></p>
+
+          <div class="row g-3 mt-3 text-center">
+            <div class="col-4">
+              <div class="stat-box">
+                <h3 class="stat-number" data-target="15">0</h3>
+                <p class="stat-label mb-0">Yillik tajriba</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <h3 class="stat-number" data-target="50">0</h3>
+                <p class="stat-label mb-0">Mutaxassislar</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <h3 class="stat-number" data-target="15000">0</h3>
+                <p class="stat-label mb-0">Mamnun bemorlar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BO'LIMLAR VA XIZMATLAR (FILTER BILAN) -->
+  <section id="departments" class="section-padding bg-soft">
+    <div class="container">
+      <div class="text-center max-w-650 mx-auto mb-4 reveal-item">
+        <span class="section-tag">Tibbiy yo‘nalishlar</span>
+        <h2 class="section-title mt-2">Asosiy bo‘limlarimiz</h2>
+        <p class="text-muted">Kerakli yo‘nalishni tanlang va xizmatlar bilan tanishing.</p>
+      </div>
+
+      <!-- Filter tugmalari -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal-item">
+        <button class="btn filter-btn active" data-filter="all">Barchasi</button>
+        <button class="btn filter-btn" data-filter="terapiya">Terapiya va Kardiologiya</button>
+        <button class="btn filter-btn" data-filter="jarrohlik">Jarrohlik</button>
+        <button class="btn filter-btn" data-filter="diagnostika">Diagnostika</button>
+      </div>
+
+      <div class="row g-4" id="departmentList">
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="terapiya">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=800&q=80" alt="Kardiologiya" />
+            </div>
+            <div class="classic-card-body">
+              <h5>Kardiologiya bo‘limi</h5>
+              <p>Yurak-qon tomir kasalliklarini erta bosqichda aniqlash, EKG, ExoKG va zamonaviy muolajalar.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="terapiya">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" alt="Nevrologiya" />
+            </div>
+            <div class="classic-card-body">
+              <h5>Nevrologiya bo‘limi</h5>
+              <p>Asab tizimi kasalliklari diagnostikasi, umurtqa pog‘onasi muammolari va reabilitatsiya dasturlari.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="diagnostika">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Laboratoriya" />
+            </div>
+            <div class="classic-card-body">
+              <h5>Klinik laboratoriya</h5>
+              <p>Barcha turdagi qon, gormon va biokimyoviy tahlillar yuqori aniqlikdagi avtomat analizatorlarda.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="jarrohlik">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=800&q=80" alt="Umumiy jarrohlik" />
+            </div>
+            <div class="classic-card-body">
+              <h5>Umumiy va laparoskopik jarrohlik</h5>
+              <p>Kam invaziv zamonaviy jarrohlik amaliyotlari va tez tiklanish uchun qulay statsionar sharoit.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="diagnostika">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="UTT va MRT" />
+            </div>
+            <div class="classic-card-body">
+              <h5>UTT va Radiologiya</h5>
+              <p>Ichki a’zolar va qon tomirlarning yuqori aniqlikdagi ultratovush hamda rentgen tekshiruvlari.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dept-item reveal-item" data-category="terapiya">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" alt="Pediatriya" />
+            </div>
+            <div class="classic-card-body">
+              <h5>Pediatriya bo‘limi</h5>
+              <p>Bolalar salomatligini muntazam nazorat qilish, profilaktik ko‘riklar va ehtiyotkor davolash.</p>
+              <a href="#appointmentModal" data-bs-toggle="modal" class="card-link">Qabulga yozilish <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SHIFOKORLAR JAMOASI -->
+  <section id="doctors" class="section-padding">
+    <div class="container">
+      <div class="text-center max-w-650 mx-auto mb-5 reveal-item">
+        <span class="section-tag">Mutaxassislar</span>
+        <h2 class="section-title mt-2">Tajribali shifokorlarimiz</h2>
+        <p class="text-muted">O‘z ishining ustalari bilan yaqindan tanishing va qabulga yoziling.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="doctor-card h-100">
+            <div class="doctor-img">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Alisher Karimov" />
+            </div>
+            <div class="doctor-body text-center">
+              <span class="doctor-role">Bosh shifokor, Kardiolog</span>
+              <h5 class="mt-1">Dr. Alisher Karimov</h5>
+              <p class="small text-muted mb-3">18 yillik tajriba • Tibbiyot fanlari nomzodi</p>
+              <button class="btn btn-outline-classic btn-sm w-100 book-doctor-btn" data-doctor="Dr. Alisher Karimov (Kardiolog)">
+                Qabulga yozilish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="doctor-card h-100">
+            <div class="doctor-img">
+              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80" alt="Dr. Malika Raximova" />
+            </div>
+            <div class="doctor-body text-center">
+              <span class="doctor-role">Oliy toifali Nevrolog</span>
+              <h5 class="mt-1">Dr. Malika Raximova</h5>
+              <p class="small text-muted mb-3">14 yillik tajriba • Nevrologiya bo‘limi mudiri</p>
+              <button class="btn btn-outline-classic btn-sm w-100 book-doctor-btn" data-doctor="Dr. Malika Raximova (Nevrolog)">
+                Qabulga yozilish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="doctor-card h-100">
+            <div class="doctor-img">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Sardor Tursunov" />
+            </div>
+            <div class="doctor-body text-center">
+              <span class="doctor-role">Jarroh-endoskopist</span>
+              <h5 class="mt-1">Dr. Sardor Tursunov</h5>
+              <p class="small text-muted mb-3">16 yillik tajriba • Oliy toifali jarroh</p>
+              <button class="btn btn-outline-classic btn-sm w-100 book-doctor-btn" data-doctor="Dr. Sardor Tursunov (Jarroh)">
+                Qabulga yozilish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-item">
+          <div class="doctor-card h-100">
+            <div class="doctor-img">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dr. Nilufar Sobirova" />
+            </div>
+            <div class="doctor-body text-center">
+              <span class="doctor-role">UTT va Diagnostika shifokori</span>
+              <h5 class="mt-1">Dr. Nilufar Sobirova</h5>
+              <p class="small text-muted mb-3">12 yillik tajriba • Diagnostika markazi</p>
+              <button class="btn btn-outline-classic btn-sm w-100 book-doctor-btn" data-doctor="Dr. Nilufar Sobirova (Diagnostika)">
+                Qabulga yozilish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. YANGILIKLAR VA MAQOLALAR -->
+  <section id="news" class="section-padding bg-soft">
+    <div class="container">
+      <div class="text-center max-w-650 mx-auto mb-5 reveal-item">
+        <span class="section-tag">Matbuot va maslahatlar</span>
+        <h2 class="section-title mt-2">So‘nggi yangiliklar</h2>
+        <p class="text-muted">Shifoxonamiz hayotidagi yangiliklar va shifokorlarning foydali tavsiyalari.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal-item">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=800&q=80" alt="Yangi diagnostika uskunalari" />
+            </div>
+            <div class="classic-card-body">
+              <span class="news-date"><i class="bi bi-calendar3 me-1"></i> 18 Noyabr, 2026</span>
+              <h5 class="mt-2">Klinikamizda yangi avlod UTT apparati ishga tushirildi</h5>
+              <p>Endilikda qon tomir va yurak tekshiruvlari yanada yuqori aniqlikda va qisqa vaqt ichida amalga oshiriladi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="Yurak salomatligi" />
+            </div>
+            <div class="classic-card-body">
+              <span class="news-date"><i class="bi bi-calendar3 me-1"></i> 10 Noyabr, 2026</span>
+              <h5 class="mt-2">Yurak salomatligini asrash uchun 5 ta muhim tavsiya</h5>
+              <p>Kardiolog shifokorimiz kundalik hayotda qon bosimini me’yorda saqlash bo‘yicha foydali maslahatlar berdi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal-item">
+          <div class="classic-card h-100">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80" alt="Profilaktik ko'rik" />
+            </div>
+            <div class="classic-card-body">
+              <span class="news-date"><i class="bi bi-calendar3 me-1"></i> 02 Noyabr, 2026</span>
+              <h5 class="mt-2">Yillik kompleks Check-Up dasturlari yangilandi</h5>
+              <p>Erkaklar va ayollar uchun mo‘ljallangan to‘liq tibbiy ko‘rik paketlari endi yanada qulay tartibda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ALOQA VA SO'ROV YUBORISH BO'LIMI -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="row g-5 align-items-stretch">
+        <div class="col-lg-5 reveal-item">
+          <span class="section-tag">Biz bilan bog‘laning</span>
+          <h2 class="section-title mt-2">Savollaringiz bormi?</h2>
+          <p class="text-muted mt-3">
+            Operatorlarimiz sizga shifokor qabul vaqti va xizmatlar bo‘yicha to‘liq ma’lumot berishadi.
+          </p>
+
+          <div class="contact-info-list mt-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <h6 class="mb-1">Manzilimiz</h6>
+                <p class="text-muted small mb-0">Toshkent sh., Shifokorlar ko‘chasi, 12-uy</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 mb-3">
+              <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+              <div>
+                <h6 class="mb-1">Call-markaz</h6>
+                <p class="text-muted small mb-0">+998 (71) 200-00-00 | +998 (90) 123-45-67</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+              <div>
+                <h6 class="mb-1">Elektron pochta</h6>
+                <p class="text-muted small mb-0">info@gih-clinic.uz</p>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="col-lg-7 reveal-item">
-          <div class="accordion" id="pharmacyFaq">
-            <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm">
-              <h2 class="accordion-header">
-                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                  1. Buyurtma necha daqiqada yetkazib beriladi?
-                </button>
-              </h2>
-              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pharmacyFaq">
-                <div class="accordion-body text-muted small">
-                  Toshkent shahri bo‘ylab tezkor yetkazib berish xizmati 45–60 daqiqa ichida amalga oshiriladi. Viloyat markazlariga 1–2 ish kuni ichida yetkaziladi.
+          <div class="contact-form-card p-4 p-md-5">
+            <h4 class="mb-3">Tezkor murojaat qoldirish</h4>
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Ism-familiyangiz</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="Masalan: Sardor Aliyev" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Telefon raqamingiz</label>
+                  <input type="tel" class="form-control" id="contactPhone" placeholder="+998 90 000 00 00" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Yo‘nalishni tanlang</label>
+                  <select class="form-select" id="contactDept">
+                    <option value="Kardiologiya">Kardiologiya</option>
+                    <option value="Nevrologiya">Nevrologiya</option>
+                    <option value="Jarrohlik">Jarrohlik</option>
+                    <option value="Laboratoriya va diagnostika">Laboratoriya va diagnostika</option>
+                    <option value="Pediatriya">Pediatriya</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Xabaringiz (ixtiyoriy)</label>
+                  <textarea class="form-control" rows="3" id="contactMsg" placeholder="Qisqacha murojaatingizni yozing..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-classic-primary w-100 py-2">
+                    Murojaatni yuborish
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                  2. Barcha dorilar sertifikatlanganmi?
-                </button>
-              </h2>
-              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pharmacyFaq">
-                <div class="accordion-body text-muted small">
-                  Ha, APTEKA.UZ katalogidagi barcha dori vositalari va tibbiy mahsulotlar rasmiy distribyutorlardan olinadi va muvofiqlik sertifikatiga ega.
-                </div>
+              <div id="contactAlert" class="alert alert-success mt-3 d-none mb-0">
+                Rahmat! Murojaatingiz qabul qilindi. Tez orada operatorimiz bog‘lanadi.
               </div>
-            </div>
-
-            <div class="accordion-item border-0 rounded-3 overflow-hidden shadow-sm">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                  3. Qanday to‘lov usullari mavjud?
-                </button>
-              </h2>
-              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pharmacyFaq">
-                <div class="accordion-body text-muted small">
-                  Buyurtma qabul qilinganda naqd pul orqali, shuningdek Uzcard, Humo, Payme, Click va Uzum Bank ilovalari orqali to‘lash mumkin.
-                </div>
-              </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 11. BATAFSIL FOOTER -->
-  <footer id="footer" class="pharmacy-footer pt-5 pb-4">
+  <!-- 10. FOOTER -->
+  <footer class="main-footer pt-5 pb-4">
     <div class="container">
       <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
         <div class="col-lg-4">
-          <h4 class="text-white fw-bold mb-3">APTEKA<span class="text-success">.UZ</span></h4>
-          <p class="small text-light-muted">
-            O‘zbekistondagi ishonchli onlayn dorixona platformasi. Siz va oilangiz salomatligi uchun sifatli dori vositalarini qulay narxlarda taqdim etamiz.
-          </p>
-          <p class="small text-warning mb-0">
-            <i class="bi bi-exclamation-circle me-1"></i> Dori vositalarini qo‘llashdan oldin shifokor bilan maslahatlashing.
+          <h4 class="text-white mb-3">GIH CLINIC</h4>
+          <p class="text-light-muted small">
+            Zamonaviy klassik yondashuv asosida faoliyat yurituvchi ko‘p tarmoqli tibbiyot markazi. Siz va oilangiz salomatligi ishonchli qo‘llarda.
           </p>
         </div>
-
         <div class="col-6 col-lg-2">
-          <h6 class="text-white mb-3">Kategoriyalar</h6>
-          <ul class="list-unstyled footer-list small">
-            <li><a href="#catalog">Og‘riq qoldiruvchilar</a></li>
-            <li><a href="#catalog">Vitamin va BAA</a></li>
-            <li><a href="#catalog">Shamollashga qarshi</a></li>
-            <li><a href="#catalog">Tibbiy texnika</a></li>
+          <h6 class="text-white mb-3">Sahifalar</h6>
+          <ul class="list-unstyled footer-links small">
+            <li><a href="#hero">Bosh sahifa</a></li>
+            <li><a href="#about">Shifoxona haqida</a></li>
+            <li><a href="#departments">Bo‘limlar</a></li>
+            <li><a href="#doctors">Shifokorlar</a></li>
           </ul>
         </div>
-
         <div class="col-6 col-lg-3">
-          <h6 class="text-white mb-3">Mijozlar uchun</h6>
-          <ul class="list-unstyled footer-list small">
-            <li><a href="#promo">Aksiyalar va chegirmalar</a></li>
-            <li><a href="#branches">Dorixona filiallari</a></li>
-            <li><a href="#articles">Salomatlik blogi</a></li>
-            <li><a href="#faq">Ko‘p beriladigan savollar</a></li>
+          <h6 class="text-white mb-3">Bo‘limlar</h6>
+          <ul class="list-unstyled footer-links small">
+            <li><a href="#departments">Kardiologiya</a></li>
+            <li><a href="#departments">Nevrologiya</a></li>
+            <li><a href="#departments">Jarrohlik</a></li>
+            <li><a href="#departments">Klinik laboratoriya</a></li>
           </ul>
         </div>
-
         <div class="col-lg-3">
-          <h6 class="text-white mb-3">Aloqa ma’lumotlari</h6>
-          <p class="small text-light-muted mb-1"><i class="bi bi-telephone me-2 text-success"></i> +998 (71) 200-07-07</p>
-          <p class="small text-light-muted mb-1"><i class="bi bi-envelope me-2 text-success"></i> info@apteka.uz</p>
-          <p class="small text-light-muted mb-0"><i class="bi bi-geo-alt me-2 text-success"></i> Toshkent sh., Yunusobod tumani, 4-mavze</p>
+          <h6 class="text-white mb-3">Ish vaqti</h6>
+          <p class="text-light-muted small mb-1">Dushanba – Shanba: 08:00 – 20:00</p>
+          <p class="text-light-muted small mb-1">Yakshanba: Navbatchi shifokor</p>
+          <p class="text-gold small fw-semibold mb-0">Tez yordam xizmati: 24/7</p>
         </div>
       </div>
-
       <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-light-muted">
-        <span>© 2026 APTEKA.UZ — Barcha huquqlar himoyalangan.</span>
+        <span>© 2026 GIH Clinic. Barcha huquqlar himoyalangan.</span>
         <button id="scrollTopBtn" class="btn btn-sm btn-outline-light">
           <i class="bi bi-arrow-up"></i> Yuqoriga
         </button>
@@ -634,51 +552,38 @@
     </div>
   </footer>
 
-  <!-- 12. SAVAT (OFFCANVAS PANEL) -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
-    <div class="offcanvas-header border-bottom">
-      <h5 class="offcanvas-title fw-bold">
-        <i class="bi bi-bag-check text-success me-2"></i>Sizning savatingiz
-      </h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column">
-      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto"></div>
-
-      <div class="border-top pt-3 mt-3">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="fw-semibold">Jami summa:</span>
-          <span class="fs-5 fw-bold text-success" id="cartTotalPrice">0 so‘m</span>
+  <!-- QABULGA YOZILISH MODALI -->
+  <div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-navy text-white">
+          <h5 class="modal-title">Shifokor qabuliga yozilish</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-
-        <form id="checkoutForm">
-          <div class="mb-2">
-            <input type="text" class="form-control form-control-sm" placeholder="Ismingiz" required />
+        <div class="modal-body p-4">
+          <form id="modalAppointmentForm">
+            <div class="mb-3">
+              <label class="form-label">Bemorning ism-familiyasi</label>
+              <input type="text" class="form-control" required placeholder="Ism va familiyangiz" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Telefon raqam</label>
+              <input type="tel" class="form-control" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Shifokor yoki bo‘lim</label>
+              <input type="text" class="form-control" id="selectedDoctorInput" value="Umumiy ko‘rik" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Qabul sanasi</label>
+              <input type="date" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-classic-primary w-100">Tasdiqlash</button>
+          </form>
+          <div id="modalSuccessMsg" class="alert alert-success mt-3 d-none mb-0">
+            Arizangiz muvaffaqiyatli yuborildi! Operatorimiz tez orada siz bilan bog‘lanadi.
           </div>
-          <div class="mb-2">
-            <input type="tel" class="form-control form-control-sm" placeholder="Telefon (+998 90 123 45 67)" required />
-          </div>
-          <div class="mb-3">
-            <input type="text" class="form-control form-control-sm" placeholder="Yetkazib berish manzili" required />
-          </div>
-          <button type="submit" class="btn btn-success w-100 fw-semibold" id="orderSubmitBtn" disabled>
-            Buyurtmani rasmiylashtirish
-          </button>
-        </form>
-
-        <div id="orderSuccessAlert" class="alert alert-success mt-3 py-2 small d-none mb-0">
-          Buyurtmangiz qabul qilindi! Kuryerimiz tez orada bog‘lanadi.
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Savatga qo'shilganda bildirishnoma -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
-      <div class="d-flex">
-        <div class="toast-body" id="toastText">Mahsulot savatga qo‘shildi!</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
       </div>
     </div>
   </div>
@@ -686,7 +591,7 @@
   <!-- jQuery va Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Asosiy JS -->
+  <!-- Asosiy JS fayl -->
   <script src="./index.js"></script>
 </body>
 </html>

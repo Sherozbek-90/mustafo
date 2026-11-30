@@ -1,471 +1,463 @@
 /* =========================================
-   APTEKA.UZ — DORIXONA VEB-SAYTI USLUBI
+   ZAMONAVIY KLASSIK SHIFOXONA USLUBI
    ========================================= */
 :root {
-  --primary-green: #16a34a;
-  --dark-green: #15803d;
-  --soft-green: #ecfdf5;
-  --navy-dark: #0f172a;
-  --bg-soft: #f8fafc;
-  --border-light: #e2e8f0;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
+  --navy: #0d2644;
+  --navy-light: #163a63;
+  --gold: #c59d5f;
+  --gold-dark: #a88246;
+  --bg-soft: #f6f8fb;
+  --text-dark: #1d2939;
+  --text-muted: #5f6c7b;
+  --border-color: #e4e9f0;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-dark);
   background-color: #ffffff;
   scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .brand-title {
+  font-family: 'Merriweather', serif;
+}
+
+.text-gold {
+  color: var(--gold) !important;
+}
+
+.bg-navy {
+  background-color: var(--navy) !important;
 }
 
 .bg-soft {
   background-color: var(--bg-soft);
 }
 
-.section-title {
-  font-weight: 700;
-  color: var(--navy-dark);
-  font-size: clamp(22px, 2.6vw, 30px);
+.max-w-650 {
+  max-width: 650px;
 }
 
-/* 1. Top Header */
-.top-header {
-  background-color: #f1f5f9;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border-light);
+.section-padding {
+  padding: 85px 0;
 }
 
-.top-phone {
-  color: var(--navy-dark);
-  font-weight: 600;
+/* 1. Top Bar */
+.top-bar {
+  background-color: var(--navy);
+  color: #e2e8f0;
+}
+
+.top-link {
+  color: #ffffff;
   text-decoration: none;
+  font-weight: 500;
 }
 
-.lang-box {
+.top-link:hover {
+  color: var(--gold);
+}
+
+.lang-switch {
   display: inline-flex;
-  background: #ffffff;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 6px;
   overflow: hidden;
 }
 
 .lang-btn {
-  border: none;
   background: transparent;
+  border: none;
+  color: #cbd5e1;
   font-size: 12px;
   padding: 2px 8px;
-  color: var(--text-muted);
   cursor: pointer;
+  transition: 0.25s;
 }
 
-.lang-btn.active {
-  background-color: var(--primary-green);
+.lang-btn.active,
+.lang-btn:hover {
+  background-color: var(--gold);
   color: #ffffff;
   font-weight: 600;
 }
 
-/* 2. Main Header */
-.main-header {
+/* 2. Navbar */
+.main-navbar {
   background-color: #ffffff;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  padding: 14px 0;
 }
 
-.logo-icon {
+.main-navbar.scrolled {
+  box-shadow: 0 8px 25px rgba(13, 38, 68, 0.08);
+  padding: 10px 0;
+}
+
+.brand-badge {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #16a34a, #0d9488);
-  color: #ffffff;
+  border-radius: 10px;
+  background-color: var(--navy);
+  color: var(--gold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 20px;
 }
 
-.logo-text {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--navy-dark);
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
   line-height: 1.1;
 }
 
-.logo-sub {
+.brand-sub {
   font-size: 12px;
   color: var(--text-muted);
 }
 
-.search-wrapper .form-control {
-  border-radius: 12px;
-  border: 1.5px solid var(--border-light);
-  font-size: 15px;
+.navbar-nav .nav-link {
+  color: var(--text-dark);
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
   transition: 0.25s;
 }
 
-.search-wrapper .form-control:focus {
-  border-color: var(--primary-green);
-  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--navy);
+  background-color: #eef3f9;
 }
 
-.search-icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-}
-
-.clear-search-btn {
-  position: absolute;
-  right: 112px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-}
-
-.quick-search-tag:hover {
-  background-color: var(--soft-green);
-  border-color: var(--primary-green) !important;
-  color: var(--primary-green);
-}
-
-.sub-nav .nav-link {
-  color: var(--text-main);
-  font-weight: 500;
-  font-size: 14px;
-  white-space: nowrap;
+/* Klassik tugmalar */
+.btn-classic-primary {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
   border-radius: 8px;
-  padding: 6px 12px;
-  transition: 0.2s;
-}
-
-.sub-nav .nav-link:hover,
-.sub-nav .nav-link.active {
-  background-color: var(--soft-green);
-  color: var(--primary-green);
-}
-
-/* 3. Hero Banner */
-.hero-banner {
-  padding: 42px 36px;
-  min-height: 390px;
-  display: flex;
-  align-items: center;
-}
-
-.banner-green {
-  background: linear-gradient(120deg, #15803d 0%, #0f766e 100%);
-}
-
-.banner-teal {
-  background: linear-gradient(120deg, #0f766e 0%, #0369a1 100%);
-}
-
-.banner-blue {
-  background: linear-gradient(120deg, #1d4ed8 0%, #0f766e 100%);
-}
-
-.hero-img {
-  max-height: 270px;
-  width: 100%;
-  object-fit: cover;
-}
-
-/* Mini afzallik cardlari */
-.feature-mini-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 100%;
+  font-weight: 600;
+  padding: 10px 20px;
   transition: 0.3s;
 }
 
-.feature-mini-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+.btn-classic-primary:hover {
+  background-color: var(--navy-light);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.feature-mini-card i {
-  font-size: 26px;
+.btn-classic-gold {
+  background-color: var(--gold);
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
-.feature-mini-card h6 {
-  margin-bottom: 2px;
-  font-weight: 700;
-  font-size: 14px;
+.btn-classic-gold:hover {
+  background-color: var(--gold-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.feature-mini-card p {
-  margin-bottom: 0;
-  font-size: 12px;
-  color: var(--text-muted);
+.btn-outline-classic {
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
-/* 4. Kategoriya cardlari */
-.category-card {
+.btn-outline-classic:hover {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+/* 3. Hero Slider */
+.hero-slide {
+  min-height: 580px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 90px 0 130px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background-color: rgba(197, 157, 95, 0.22);
+  border: 1px solid var(--gold);
+  color: #f8e5c2;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.25;
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: #e2e8f0;
+  max-width: 580px;
+}
+
+/* 4. Tezkor afzallik cardlari */
+.quick-cards-wrapper {
+  margin-top: -65px;
+  position: relative;
+  z-index: 10;
+}
+
+.quick-card {
   background-color: #ffffff;
-  border: 1.5px solid var(--border-light);
-  border-radius: 14px;
-  padding: 20px 14px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
   height: 100%;
+  box-shadow: 0 12px 30px rgba(13, 38, 68, 0.07);
+  transition: 0.3s ease;
 }
 
-.category-card:hover,
-.category-card.active {
-  border-color: var(--primary-green);
-  background-color: var(--soft-green);
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.12);
+.quick-card:hover {
+  transform: translateY(-6px);
 }
 
-.cat-icon {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto 12px;
-  border-radius: 50%;
-  background-color: #ecfdf5;
-  color: var(--primary-green);
+.quick-card.featured-card {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.quick-card.featured-card p {
+  color: #cbd5e1;
+}
+
+.quick-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: rgba(197, 157, 95, 0.16);
+  color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
-  transition: 0.3s;
+  font-size: 24px;
+  margin-bottom: 16px;
 }
 
-.category-card:hover .cat-icon,
-.category-card.active .cat-icon {
-  background-color: var(--primary-green);
-  color: #ffffff;
-}
-
-.category-card h6 {
+/* Bo'lim sarlavhalari */
+.section-tag {
+  color: var(--gold-dark);
   font-weight: 700;
-  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+/* 5. Statistika qutilari */
+.stat-box {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 18px 10px;
+}
+
+.stat-number {
+  color: var(--navy);
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
-.category-card span {
-  font-size: 12px;
+.stat-label {
   color: var(--text-muted);
+  font-size: 13px;
 }
 
-/* 5. Mahsulot cardlari va animatsiyalari */
-.filter-pill {
-  border: 1px solid var(--border-light);
+/* 6. Filter tugmalari va Klassik cardlar */
+.filter-btn {
+  border: 1px solid var(--border-color);
   background-color: #ffffff;
-  color: var(--text-main);
+  color: var(--text-dark);
   border-radius: 50px;
-  padding: 6px 16px;
-  font-size: 13px;
+  padding: 8px 18px;
+  font-size: 14px;
   font-weight: 500;
   transition: 0.25s;
 }
 
-.filter-pill.active,
-.filter-pill:hover {
-  background-color: var(--primary-green);
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: var(--navy);
   color: #ffffff;
-  border-color: var(--primary-green);
+  border-color: var(--navy);
 }
 
-.product-card {
+.classic-card {
   background-color: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
   transition: all 0.35s ease;
-  position: relative;
 }
 
-.product-card:hover {
-  transform: translateY(-7px);
-  border-color: #bbf7d0;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09);
+.classic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(13, 38, 68, 0.10);
 }
 
-.product-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 50px;
-}
-
-.product-img-box {
-  height: 190px;
+.card-img-wrap {
+  height: 220px;
   overflow: hidden;
-  background-color: #f8fafc;
 }
 
-.product-img-box img {
+.card-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.product-card:hover .product-img-box img {
-  transform: scale(1.08);
+.classic-card:hover .card-img-wrap img {
+  transform: scale(1.06);
 }
 
-.product-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.classic-card-body {
+  padding: 24px;
 }
 
-.product-maker {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.product-title {
-  font-size: 16px;
+.classic-card-body h5 {
+  color: var(--navy);
   font-weight: 700;
-  color: var(--navy-dark);
-  margin: 4px 0 8px;
 }
 
-.product-desc {
-  font-size: 13px;
+.classic-card-body p {
   color: var(--text-muted);
-  flex-grow: 1;
+  font-size: 14px;
 }
 
-.old-price {
-  font-size: 12px;
-  color: #94a3b8;
-  text-decoration: line-through;
+.card-link {
+  color: var(--gold-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-.current-price {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--primary-green);
+.card-link:hover {
+  color: var(--navy);
 }
 
-/* 6. Aksiya cardlari */
-.promo-card {
-  border-radius: 16px;
-  padding: 24px;
-  border: 1px solid var(--border-light);
-  transition: 0.3s;
-}
-
-.promo-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
-}
-
-.promo-card-1 {
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-}
-
-.promo-card-2 {
-  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-}
-
-/* 7. Brendlar va Filiallar */
-.brand-box {
+/* 7. Shifokorlar cardlari */
+.doctor-card {
   background-color: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  padding: 22px 12px;
-  transition: 0.3s;
-}
-
-.brand-box:hover {
-  border-color: var(--primary-green);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-}
-
-.branch-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 24px;
-  transition: 0.3s;
-}
-
-.branch-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
-}
-
-/* 9. Blog cardlari */
-.blog-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   overflow: hidden;
   transition: 0.35s ease;
 }
 
-.blog-card:hover {
+.doctor-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 15px 35px rgba(13, 38, 68, 0.10);
 }
 
-.blog-img-wrap {
-  height: 200px;
+.doctor-img {
+  height: 270px;
   overflow: hidden;
+  background-color: #eef2f6;
 }
 
-.blog-img-wrap img {
+.doctor-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.blog-card:hover .blog-img-wrap img {
-  transform: scale(1.06);
+.doctor-card:hover .doctor-img img {
+  transform: scale(1.05);
 }
 
-/* 11. Footer */
-.pharmacy-footer {
-  background-color: var(--navy-dark);
+.doctor-body {
+  padding: 20px;
+}
+
+.doctor-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+}
+
+/* 8. Yangiliklar sanasi */
+.news-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 9. Aloqa bo'limi */
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #eef3f9;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-form-card {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+
+/* 10. Footer */
+.main-footer {
+  background-color: var(--navy);
   color: #cbd5e1;
 }
 
 .text-light-muted {
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
-.footer-list li {
+.footer-links li {
   margin-bottom: 8px;
 }
 
-.footer-list a {
+.footer-links a {
   color: #cbd5e1;
   text-decoration: none;
-  transition: 0.2s;
+  transition: 0.25s;
 }
 
-.footer-list a:hover {
-  color: #4ade80;
+.footer-links a:hover {
+  color: var(--gold);
 }
 
-/* Scroll animatsiyasi */
+/* Scroll animatsiya klasslari */
 .reveal-item {
   opacity: 0;
-  transform: translateY(24px);
-  transition: all 0.65s ease;
+  transform: translateY(28px);
+  transition: all 0.7s ease;
 }
 
 .reveal-item.visible {
